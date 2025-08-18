@@ -15,10 +15,12 @@
 default: &default
   adapter: postgresql
   encoding: unicode
+  host: localhost
+  username: postgres # or your PostgreSQL user
+  password: AZBFB00mb0x1234 # add your password here
   # For details on connection pooling, see Rails configuration guide
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-
 
 development:
   <<: *default

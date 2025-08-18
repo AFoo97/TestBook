@@ -40,6 +40,13 @@ gem "thruster", require: false
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 # gem "image_processing", "~> 1.2"
 
+gem 'devise'          # For user authentication
+gem 'faker'           # For seeding data
+gem 'letter_opener', group: :development
+gem 'image_processing', '~> 1.14' # Needed for Active Storage
+gem 'rspec-rails', '~> 8.0', '>= 8.0.2', group: [:development, :test]
+gem 'guard', '~> 2.19', '>= 2.19.1', group: [:development, :test]
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
