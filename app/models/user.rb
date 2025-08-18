@@ -7,4 +7,10 @@ class User < ApplicationRecord
   has_many :posts, dependent: :destroy
   has_many :comments, dependent: :destroy
   has_many :likes, dependent: :destroy
+
+  has_many :followed_requests, foreign_key: :follower_id, class_name: "FollowRequest", dependent: :destroy
+  has_many :followers_requests, foreign_key: :followed_id, class_name: "FollowRequest", dependent: :destroy
+
+  has_many :following, through: :followed_requests, source: :followed, -> { where(follow_requests: { status: 'accepted' }) }
+  has_many :followers, through: :followers_requests, source: :follower, -> { where(follow_requests: { status: 'accepted' }) }
 end
