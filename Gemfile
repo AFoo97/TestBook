@@ -46,6 +46,7 @@ gem 'letter_opener', group: :development
 gem 'image_processing', '~> 1.14' # Needed for Active Storage
 gem 'rspec-rails', '~> 8.0', '>= 8.0.2', group: [:development, :test]
 gem 'guard', '~> 2.19', '>= 2.19.1', group: [:development, :test]
+gem 'guard-rspec'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
