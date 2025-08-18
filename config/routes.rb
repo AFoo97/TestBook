@@ -12,12 +12,12 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  resources :users, only: [:show, :index]
+
   resources :posts do
-    resources :comments, only: [:create]
+    resources :comments, only: [:create, :destroy]
     resources :likes, only: [:create, :destroy]
   end
-
-  resources :users, only: [:show, :index]
 
   resources :follow_requests, only: [:create]
 

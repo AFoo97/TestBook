@@ -18,9 +18,16 @@
       <%= button_to "Like", post_likes_path(post), method: :post %>
     <% end %>
 
-    <h4>Comments</h4>
+    <% if post.user == current_user %>
+      <%= button_to "Delete Post", post_path(post), method: :delete, data: { confirm: "Are you sure?" } %>
+    <% end %>
+
+    <h4>Comments:</h4>
     <% post.comments.each do |comment| %>
       <p><strong><%= comment.user.email %>:</strong> <%= comment.content %></p>
+      <% if comment.user == current_user %>
+        <%= button_to "Delete", post_comment_path(post, comment), method: :delete %>
+      <% end %>
     <% end %>
 
     <%= form_with(model: [post, Comment.new], local: true) do |f| %>

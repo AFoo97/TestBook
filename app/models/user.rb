@@ -8,6 +8,7 @@ class User < ApplicationRecord
   has_many :comments, dependent: :destroy
   has_many :likes, dependent: :destroy
 
+  # Follow requests
   has_many :followed_requests,
            foreign_key: :follower_id,
            class_name: "FollowRequest",
@@ -18,21 +19,23 @@ class User < ApplicationRecord
            class_name: "FollowRequest",
            dependent: :destroy
 
-  # Corrected self-referential associations with scope
-  has_many :following,
-           -> { where(follow_requests: { status: 'accepted' }) },
-           through: :followed_requests,
-           source: :followed
-
-  has_many :followers,
-           -> { where(follow_requests: { status: 'accepted' }) },
-           through: :followers_requests,
-           source: :follower
+  # Following and followers associations (without lambda)
+  has_many :following, through: :followed_requests, source: :followed
+  has_many :followers, through: :followers_requests, source: :follower
 
   has_one_attached :profile_picture
 
-  # Welcome email
+  # Welcome email after signup
   after_create :send_welcome_email
+
+  # Helper methods to get only accepted follows
+  def accepted_following
+    following.merge(FollowRequest.where(status: 1))
+  end
+
+  def accepted_followers
+    followers.merge(FollowRequest.where(status: 1))
+  end
 
   private
 
@@ -40,4 +43,5 @@ class User < ApplicationRecord
     UserMailer.welcome_email(self).deliver_later
   end
 end
+
 
