@@ -15,4 +15,12 @@ class User < ApplicationRecord
   has_many :followers, through: :followers_requests, source: :follower, -> { where(follow_requests: { status: 'accepted' }) }
 
   has_one_attached :profile_picture
+
+  after_create :send_welcome_email
+
+  private
+
+  def send_welcome_email
+    UserMailer.welcome_email(self).deliver_later
+  end
 end
