@@ -13,4 +13,6 @@ class User < ApplicationRecord
 
   has_many :following, through: :followed_requests, source: :followed, -> { where(follow_requests: { status: 'accepted' }) }
   has_many :followers, through: :followers_requests, source: :follower, -> { where(follow_requests: { status: 'accepted' }) }
+
+  has_one_attached :profile_picture
 end
