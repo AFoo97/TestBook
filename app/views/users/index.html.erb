@@ -1,0 +1,17 @@
+<h1>All Users</h1>
+
+<% @users.each do |user| %>
+  <div class="user-card">
+    <p><%= user.email %></p>
+
+    <% follow_request = current_user.followed_requests.find_by(followed_id: user.id) %>
+
+    <% if follow_request.nil? %>
+      <%= button_to "Follow", follow_requests_path(followed_id: user.id), method: :post %>
+    <% elsif follow_request.pending? %>
+      <span>Request Pending</span>
+    <% elsif follow_request.accepted? %>
+      <span>Following</span>
+    <% end %>
+  </div>
+<% end %>

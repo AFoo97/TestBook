@@ -16,7 +16,11 @@ Rails.application.routes.draw do
     resources :comments, only: [:create]
     resources :likes, only: [:create, :destroy]
   end
-  
+
+  resources :users, only: [:show, :index]
+
+  resources :follow_requests, only: [:create]
+
   root 'posts#index'
 end
 
